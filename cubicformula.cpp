@@ -3,15 +3,11 @@
 
 using namespace std;
 
-int main(){
-    //ax3 bx2 cx d
-    // 1 1 1 -39 x = 3 code = 3
-    // 1 -6 11 -12 x = 4 code = 4
-    // 1 -6 12 -8 x = 2 code = 2
-    double a = 1;
-    double b = 1;
-    double c = 1;
-    double d = -39;
+int cubicformula(double ax3, double bx2, double cx, double dnum){
+    double a = ax3;
+    double b = bx2;
+    double c = cx;
+    double d = dnum;
 
     double firstpart = 0.0;
     double secondpart = 0.0;
@@ -28,8 +24,22 @@ int main(){
     entireup = cbrt(upsum);
 
     res = entireup + cbrt((firstpart - sqrt(secondpart + thirdpart))) - (b/(3*a));
+    return res;
+}
 
-    cout<<res;
+int main(){
+    //ax3 bx2 cx d
+    // 1 1 1 -39 x = 3 code = 3
+    // 1 -6 11 -12 x = 4 code = 4
+    // 1 -6 12 -8 x = 2 code = 2
+    double a = 1;
+    double b = 1;
+    double c = 1;
+    double d = -39;
+
+    double result = cubicformula(a,b,c,d);
+
+    cout<<result;
 
     return 0x0;
 }
